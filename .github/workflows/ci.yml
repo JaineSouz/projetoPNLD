@@ -75,7 +75,26 @@ jobs:
         run: |
           vendor/bin/phpunit --configuration phpunit.xml --coverage-text --coverage-clover coverage.xml
 
+      - name: Executar Smoke Test (/health)
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: pnld
+          DB_PASSWORD: pnldpassword
+          DB_NAME: SistemaHBL
+        run: |
+          php -S 127.0.0.1:8000 -t . router.php > /tmp/php-server.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          echo "Executando Smoke Test pós-inicialização..."
+          if ! curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/health; then
+            echo "Falha no Smoke Test (/health). Logs do servidor:"
+            cat /tmp/php-server.log || true
+            exit 1
+          fi
+          echo ""
+
       - name: Publicar Relatório de Cobertura (Artefato)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: relatorio-cobertura

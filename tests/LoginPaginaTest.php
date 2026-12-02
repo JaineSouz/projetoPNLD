@@ -3,6 +3,7 @@
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../php/http.php';
+require_once __DIR__ . '/../php/rate_limit.php';
 
 class LoginPaginaTest extends TestCase
 {
@@ -30,10 +31,14 @@ class LoginPaginaTest extends TestCase
         $stmt->bind_param('iss', $matricula, $nome, $senha);
         $stmt->execute();
         $stmt->close();
+
+        limparRateLimit('login:' . obterIpCliente());
     }
 
     protected function tearDown(): void
     {
+        limparRateLimit('login:' . obterIpCliente());
+
         $matricula = $this->matricula;
 
         $stmt = $this->conn->prepare(

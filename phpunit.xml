@@ -22,6 +22,7 @@
             <exclude>tests/LoginPaginaTest.php</exclude>
             <exclude>tests/TurmasPaginaTest.php</exclude>
             <exclude>tests/EmprestimoTransacaoEspiaoTest.php</exclude>
+            <exclude>tests/RateLimitTest.php</exclude>
         </testsuite>
         <testsuite name="integration">
             <file>tests/AdministradorRepositoryIntegrationTest.php</file>
@@ -38,6 +39,7 @@
             <file>tests/LoginPaginaTest.php</file>
             <file>tests/TurmasPaginaTest.php</file>
             <file>tests/EmprestimoTransacaoEspiaoTest.php</file>
+            <file>tests/RateLimitTest.php</file>
         </testsuite>
         <testsuite name="e2e">
             <directory suffix="Test.php">tests-e2e</directory>

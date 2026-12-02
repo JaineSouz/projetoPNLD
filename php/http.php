@@ -12,9 +12,13 @@ class RedirecionamentoException extends RuntimeException
 
 class EncerramentoException extends RuntimeException
 {
+    /**
+     * @param array<int, string> $cabecalhos
+     */
     public function __construct(
         public readonly string $mensagem,
-        public readonly int $status
+        public readonly int $status,
+        public readonly array $cabecalhos = []
     ) {
         parent::__construct($mensagem);
     }
@@ -45,7 +49,7 @@ function redirecionar(string $destino, int $status = 302): never
 function encerrar(string $mensagem, int $status, array $cabecalhos = []): never
 {
     if (defined('PNLD_TESTES')) {
-        throw new EncerramentoException($mensagem, $status);
+        throw new EncerramentoException($mensagem, $status, $cabecalhos);
     }
 
     foreach ($cabecalhos as $cabecalho) {
