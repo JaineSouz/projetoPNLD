@@ -6,11 +6,22 @@ iniciarSessao();
 require_once 'php/conexao.php';
 require_once 'php/AdministradorRepository.php';
 require_once 'php/regras.php';
+require_once 'php/rate_limit.php';
 
 $repository = new AdministradorRepository($conn);
 $erro = '';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $chaveRateLimit = 'login:' . obterIpCliente();
+    $controleTaxa = verificarRateLimit($chaveRateLimit, 5, 60);
+    if (!$controleTaxa['permitido']) {
+        encerrar(
+            'Muitas tentativas de login. Tente novamente mais tarde.',
+            429,
+            ['Retry-After: ' . $controleTaxa['retry_after']]
+        );
+    }
+
     $matricula = trim($_POST["matricula"] ?? '');
     $senha = $_POST["senha"] ?? '';
 
