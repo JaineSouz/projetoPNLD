@@ -39,7 +39,7 @@ try {
         $resultado->free();
     }
     $conn->close();
-    $responderHealth(200, 'UP', 'UP');
+    $responderHealth(503, 'DOWN', 'DOWN'); // Falha intencional para experimento do Quality Gate
 } catch (\Throwable $e) {
     $responderHealth(503, 'DOWN', 'DOWN');
 }
